@@ -1,6 +1,6 @@
 import { getConfig } from '@/config/runtime'
 
-export interface PeliasProperties {
+interface PeliasProperties {
   id: string
   gid: string
   layer: string
@@ -23,7 +23,7 @@ export interface PeliasProperties {
   postalcode?: string
 }
 
-export interface PeliasGeometry {
+interface PeliasGeometry {
   type: 'Point'
   coordinates: [number, number] // [lon, lat]
 }

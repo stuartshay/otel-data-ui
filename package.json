@@ -33,7 +33,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
-    "graphql": "^16.14.0",
+    "graphql": "^17.1.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.21.0",
     "oidc-client-ts": "^3.5.0",
@@ -50,19 +50,19 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
-    "@graphql-codegen/add": "^7.1.0",
-    "@graphql-codegen/cli": "^7.1.3",
-    "@graphql-codegen/typescript": "^6.0.1",
-    "@graphql-codegen/typescript-operations": "^6.0.4",
-    "@graphql-codegen/typescript-react-apollo": "^5.0.0",
+    "@graphql-codegen/add": "^8.0.0",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typescript": "^7.0.2",
+    "@graphql-codegen/typescript-operations": "^7.0.5",
+    "@graphql-codegen/typescript-react-apollo": "^6.0.1",
     "@playwright/test": "^1.61.0",
     "@sonar/scan": "^5.0.0",
     "@tailwindcss/vite": "^4.3.0",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@types/leaflet": "^1.9.21",
-    "@types/node": "^25.6.2",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.7",
     "@types/react-calendar-heatmap": "^1.9.0",
     "@types/react-dom": "^19.2.3",
@@ -75,10 +75,10 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.4.0",
     "husky": "^9.1.7",
-    "jsdom": "^30.0.0",
-    "knip": "^6.31.0",
+    "jsdom": "^31.3.0",
+    "knip": "^6.48.0",
     "lint-staged": "^17.0.3",
-    "markdownlint-cli2": "^0.23.0",
+    "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.8.1",
     "shadcn": "^4.1.0",
     "tailwindcss": "^4.3.0",
@@ -105,5 +105,16 @@
     "Dockerfile": [
       "bash -c 'if command -v hadolint >/dev/null 2>&1; then hadolint Dockerfile; else echo \"⚠️  hadolint not installed, skipping Dockerfile lint (install: https://github.com/hadolint/hadolint#install)\"; fi'"
     ]
+  },
+  "overrides": {
+    "@sonar/scan": {
+      "node-forge@1.4.3": "^1.4.5"
+    },
+    "graphql-config@6.0.0": {
+      "minimatch": "^11.0.13"
+    },
+    "micromark-extension-math@3.1.0": {
+      "katex": "^0.19.1"
+    }
   }
 }
