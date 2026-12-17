@@ -12,7 +12,7 @@ All automation, assistants, and developers must follow
 
 ## Quick Reference
 
-- **Language**: TypeScript 5.9 / React 19 / Vite 7
+- **Language**: TypeScript 7 / React 19 / Vite 8
 - **Development branch**: `develop` (default working branch)
 - **Production branch**: `master` (releases only, PR-only)
 - **Lint before commit**: `npm run lint:all`

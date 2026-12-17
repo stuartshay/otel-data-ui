@@ -14,7 +14,7 @@ const config: CodegenConfig = {
   generates: {
     'src/__generated__/graphql.ts': {
       plugins: [
-        { add: { content: '/* eslint-disable */\n// @ts-nocheck' } },
+        { add: { content: '// @ts-nocheck' } },
         'typescript',
         'typescript-operations',
         'typescript-react-apollo',

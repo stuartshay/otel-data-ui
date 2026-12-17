@@ -3,7 +3,7 @@
 [![Lint](https://github.com/stuartshay/otel-data-ui/actions/workflows/lint.yml/badge.svg)](https://github.com/stuartshay/otel-data-ui/actions/workflows/lint.yml)
 [![Docker](https://github.com/stuartshay/otel-data-ui/actions/workflows/docker.yml/badge.svg)](https://github.com/stuartshay/otel-data-ui/actions/workflows/docker.yml)
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-stuartshay%2Fotel--data--ui-blue?logo=docker)](https://hub.docker.com/repository/docker/stuartshay/otel-data-ui)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg?logo=renovatebot)](https://developer.mend.io/github/stuartshay/otel-data-ui)
 
@@ -43,7 +43,7 @@ flowchart LR
 | ------------- | ----------------- |
 | React         | 19.x              |
 | Vite          | 8.x               |
-| TypeScript    | 6.x               |
+| TypeScript    | 7.x               |
 | Apollo Client | 4.x               |
 | Tailwind CSS  | 4.x               |
 | shadcn/ui     | Manual components |
@@ -160,8 +160,8 @@ npm run build         # Production build (tsc -b && vite build)
 npm run preview       # Preview the production build locally
 npm run codegen       # Regenerate GraphQL types from the gateway schema
 npm run codegen:watch # Regenerate on file change
-npm run lint          # ESLint
-npm run lint:fix      # ESLint with auto-fix
+npm run lint          # Oxlint
+npm run lint:fix      # Oxlint with auto-fix
 npm run lint:md       # Markdown lint
 npm run lint:docker   # Dockerfile lint (hadolint; skips gracefully if not installed)
 npm run lint:spell    # Spell check
@@ -179,6 +179,14 @@ make sonar            # Coverage + SonarQube analysis
 coverage, and runs the local `@sonar/scan` CLI against
 `https://sonar.lab.informationcart.com`.
 
+Oxlint checks TypeScript and React code using `.oxlintrc.json`. The CI job
+retains the name `ESLint and TypeScript Check` for branch protection. Run
+`npm run type-check` to check both TypeScript projects.
+
+Oxlint is pinned to 1.94.0 because versions 1.95.0 through 1.98.0 exit with
+an illegal instruction on the Intel N5100. Test new versions on that CPU
+before updating the pin.
+
 ## Testing
 
 ```bash
@@ -192,7 +200,7 @@ npx playwright test       # E2E tests (requires running services)
 
 | Workflow           | File                     | Purpose                                                                                                                                   |
 | ------------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Lint and Validate  | `lint.yml`               | ESLint, TypeScript, cspell, markdownlint, hadolint, npm audit, and tests (80% minimum coverage enforced)                                  |
+| Lint and Validate  | `lint.yml`               | Oxlint, TypeScript, cspell, markdownlint, hadolint, npm audit, and tests (80% minimum coverage enforced)                                  |
 | Docker             | `docker.yml`             | Build and push image to Docker Hub on master merge                                                                                        |
 | Update Types       | `update-types.yml`       | Auto-PR when `@stuartshay/otel-graphql-types` is published                                                                                |
 | Auto Approve       | `auto-approve.yml`       | Auto-approve renovate[bot]/dependabot[bot] PRs; for stuartshay-authored PRs, request a Copilot review then auto-approve once it completes |

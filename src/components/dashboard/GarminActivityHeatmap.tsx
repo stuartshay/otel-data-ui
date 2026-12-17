@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import { useState, useMemo, useRef, type ReactNode } from 'react'
 import CalendarHeatmap from 'react-calendar-heatmap'
 import { format } from 'date-fns'
@@ -16,13 +17,8 @@ import { GarminDayActivitiesPopover } from './GarminDayActivitiesPopover'
 import 'react-calendar-heatmap/dist/styles.css'
 
 const OLDEST_YEAR = 2006
-const CURRENT_YEAR = new Date().getFullYear()
 /** Maximum number of daily summaries to request — matches the API's hard limit (le=365). */
 const MAX_DAILY_SUMMARY_LIMIT = 365
-const YEAR_OPTIONS = Array.from(
-  { length: CURRENT_YEAR - OLDEST_YEAR + 1 },
-  (_, i) => CURRENT_YEAR - i,
-)
 
 interface HeatmapValue {
   date: string
@@ -48,7 +44,13 @@ function getTitleForValue(value: HeatmapCallbackValue): string {
 }
 
 export function GarminActivityHeatmap() {
-  const [selectedYear, setSelectedYear] = useState(CURRENT_YEAR)
+  const today = useToday()
+  const currentYear = today.getFullYear()
+  const yearOptions = Array.from(
+    { length: currentYear - OLDEST_YEAR + 1 },
+    (_, i) => currentYear - i,
+  )
+  const [selectedYear, setSelectedYear] = useState(currentYear)
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [popoverOpen, setPopoverOpen] = useState(false)
   const [anchorPos, setAnchorPos] = useState<{ x: number; y: number } | null>(
@@ -60,8 +62,8 @@ export function GarminActivityHeatmap() {
   const endDate = new Date(selectedYear, 11, 31)
   const dateFrom = format(startDate, 'yyyy-MM-dd')
   const dateTo =
-    selectedYear === CURRENT_YEAR
-      ? format(new Date(), 'yyyy-MM-dd')
+    selectedYear === currentYear
+      ? format(today, 'yyyy-MM-dd')
       : format(endDate, 'yyyy-MM-dd')
 
   const { data, loading, error } = useDailySummaryQuery({
@@ -126,7 +128,7 @@ export function GarminActivityHeatmap() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {YEAR_OPTIONS.map((year) => (
+              {yearOptions.map((year) => (
                 <SelectItem key={year} value={String(year)}>
                   {year}
                 </SelectItem>

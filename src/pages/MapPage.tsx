@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import { useMemo, useState } from 'react'
 import { format } from 'date-fns'
 import { CalendarIcon } from 'lucide-react'
@@ -18,7 +19,8 @@ import {
 } from '@/components/ui/popover'
 
 export function MapPage() {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date())
+  const today = useToday()
+  const [selectedDate, setSelectedDate] = useState(today)
   const [calendarOpen, setCalendarOpen] = useState(false)
 
   const { data: dateRangeData } = useLocationDateRangeQuery()
@@ -33,8 +35,8 @@ export function MapPage() {
     () =>
       dateRangeData?.locationDateRange?.max_date
         ? new Date(dateRangeData.locationDateRange.max_date)
-        : new Date(),
-    [dateRangeData],
+        : today,
+    [dateRangeData, today],
   )
 
   // Clamp selectedDate into [dataMinDate, dataMaxDate] when date-range data loads
@@ -66,8 +68,7 @@ export function MapPage() {
   const total = data?.unifiedGps?.total ?? 0
   const points = data?.unifiedGps?.items ?? []
   const displayed = points.length
-  const isToday =
-    format(clampedDate, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd')
+  const isToday = dateFrom === format(today, 'yyyy-MM-dd')
 
   return (
     <div className="space-y-4">
@@ -86,7 +87,6 @@ export function MapPage() {
               variant="outline"
               size="sm"
               onClick={() => {
-                const today = new Date()
                 setSelectedDate(today > dataMaxDate ? dataMaxDate : today)
               }}
             >

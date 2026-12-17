@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import {
   useDailySummaryDateRangeQuery,
   useDailySummaryQuery,
@@ -34,9 +35,10 @@ export function DailySummaryPage() {
   const DATA_MIN_DATE = dateRangeData?.dailySummaryDateRange?.min_date
     ? toLocalDate(dateRangeData.dailySummaryDateRange.min_date)
     : undefined
+  const today = useToday()
   const DATA_MAX_DATE = dateRangeData?.dailySummaryDateRange?.max_date
     ? toLocalDate(dateRangeData.dailySummaryDateRange.max_date)
-    : new Date()
+    : today
   const {
     dateFrom,
     dateTo,

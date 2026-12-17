@@ -33,10 +33,10 @@ dev: ## Start development server
 build: ## Build for production
 	npm run build
 
-lint: ## Run ESLint
+lint: ## Run Oxlint
 	npm run lint
 
-lint-fix: ## Run ESLint with auto-fix
+lint-fix: ## Run Oxlint with auto-fix
 	npm run lint:fix
 
 lint-all: ## Run all linters

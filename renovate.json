@@ -33,12 +33,6 @@
         "@testing-library/user-event",
         "jsdom",
         "@playwright/test",
-        "eslint",
-        "@eslint/js",
-        "typescript-eslint",
-        "eslint-plugin-react-hooks",
-        "eslint-plugin-react-refresh",
-        "globals",
         "prettier",
         "markdownlint-cli2",
         "husky",
@@ -105,18 +99,11 @@
       "separateMajorMinor": false
     },
     {
-      "description": "Group ESLint ecosystem",
-      "matchPackageNames": [
-        "eslint",
-        "@eslint/js",
-        "typescript-eslint",
-        "eslint-plugin-react-hooks",
-        "eslint-plugin-react-refresh",
-        "globals"
-      ],
-      "groupName": "eslint",
-      "groupSlug": "eslint",
-      "separateMajorMinor": false
+      "description": "Review Oxlint upgrades on the Intel N5100 before merging",
+      "matchPackageNames": ["oxlint"],
+      "automerge": false,
+      "groupName": "oxlint",
+      "groupSlug": "oxlint"
     },
     {
       "description": "Group formatting and linting tools",
