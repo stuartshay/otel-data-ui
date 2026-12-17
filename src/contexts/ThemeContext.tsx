@@ -53,7 +53,7 @@ export function ThemeProvider({ children }: Readonly<{ children: ReactNode }>) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// oxlint-disable-next-line react/only-export-components
 export function useTheme(): ThemeContextType {
   const context = useContext(ThemeContext)
   if (context === undefined) {

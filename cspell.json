@@ -61,6 +61,8 @@
     "openstreetmap",
     "opentype",
     "OwnTracks",
+    "oxlint",
+    "oxlintrc",
     "Pelias",
     "Peucker",
     "PKCE",

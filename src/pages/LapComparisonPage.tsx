@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { format as formatDate } from 'date-fns'
@@ -59,9 +60,10 @@ export function LapComparisonPage() {
   const DATA_MIN_DATE = dateRangeData?.garminDateRange?.min_date
     ? toLocalDate(dateRangeData.garminDateRange.min_date)
     : undefined
+  const today = useToday()
   const DATA_MAX_DATE = dateRangeData?.garminDateRange?.max_date
     ? toLocalDate(dateRangeData.garminDateRange.max_date)
-    : new Date()
+    : today
   const {
     dateFrom,
     dateTo,

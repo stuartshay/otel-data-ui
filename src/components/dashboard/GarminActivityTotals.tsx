@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { addDays, endOfMonth, format, parseISO, subDays } from 'date-fns'
 import {
@@ -463,12 +464,12 @@ function aggregateYearlyChartData(
 export function GarminActivityTotals() {
   const [period, setPeriod] = useState<Period>('month')
   const [metric, setMetric] = useState<Metric>('distance')
-  const [selectedMonth, setSelectedMonth] = useState<number>(
-    new Date().getMonth(),
-  )
+  const today = useToday()
+  const currentYear = today.getFullYear()
+  const [selectedMonth, setSelectedMonth] = useState(today.getMonth())
   // Anchor date for the trailing 7-day window in weekly mode. Defaults to
   // today; Prev/Next pages by 7 days. Future dates are allowed.
-  const [weekEnd, setWeekEnd] = useState<Date>(() => new Date())
+  const [weekEnd, setWeekEnd] = useState(today)
   const weekStart = useMemo(() => subDays(weekEnd, 6), [weekEnd])
 
   // Per-year aggregated totals for weekly mode (one entry per year, summed
@@ -485,7 +486,6 @@ export function GarminActivityTotals() {
   // Build query date range depending on period
   const range = useMemo(() => {
     if (period === 'month') {
-      const currentYear = new Date().getFullYear()
       const minYear =
         getYearFromDateString(dateRangeData?.garminDateRange?.min_date) ??
         currentYear
@@ -506,7 +506,7 @@ export function GarminActivityTotals() {
     }
     // 'week' uses a separate per-year fetch path; no main-query range.
     return {}
-  }, [period, selectedMonth, dateRangeData])
+  }, [period, selectedMonth, dateRangeData, currentYear])
 
   const { data, loading, error, refetch } = useGarminActivityTotalsQuery({
     variables: {
@@ -519,7 +519,6 @@ export function GarminActivityTotals() {
 
   // Year list spanning known Garmin history.
   const yearList = useMemo(() => {
-    const currentYear = new Date().getFullYear()
     const minYear =
       getYearFromDateString(dateRangeData?.garminDateRange?.min_date) ??
       currentYear
@@ -533,7 +532,7 @@ export function GarminActivityTotals() {
       years.push(y)
     }
     return years
-  }, [dateRangeData, weekEnd])
+  }, [dateRangeData, weekEnd, currentYear])
 
   // Weekly mode: fire one query per year for the projected 7-day window.
   // Sum returned weekly buckets per year (the API filters by date_from/date_to

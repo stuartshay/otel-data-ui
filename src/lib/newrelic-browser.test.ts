@@ -59,7 +59,7 @@ describe('newrelic-browser', () => {
     initNewRelicBrowser()
 
     expect(mocks.BrowserAgentMock).toHaveBeenCalledTimes(1)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     const config = (mocks.BrowserAgentMock.mock.calls as any[][])[0][0]
     expect(config.info.applicationID).toBe('67890')
     expect(config.info.licenseKey).toBe('test-license-key')
@@ -83,7 +83,7 @@ describe('newrelic-browser', () => {
     const { initNewRelicBrowser } = await import('./newrelic-browser')
     initNewRelicBrowser()
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     const config = (mocks.BrowserAgentMock.mock.calls as any[][])[0][0]
     expect(config.init.distributed_tracing.enabled).toBe(true)
     expect(config.init.distributed_tracing.cors_use_tracecontext_headers).toBe(
@@ -109,7 +109,7 @@ describe('newrelic-browser', () => {
     expect(() => initNewRelicBrowser()).not.toThrow()
 
     expect(mocks.BrowserAgentMock).toHaveBeenCalledTimes(1)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     const config = (mocks.BrowserAgentMock.mock.calls as any[][])[0][0]
     expect(config.init.distributed_tracing.allowed_origins).toEqual([])
   })

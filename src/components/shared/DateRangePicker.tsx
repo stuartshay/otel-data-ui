@@ -1,3 +1,4 @@
+import { useToday } from '@/lib/use-today'
 import {
   format,
   isValid,
@@ -61,8 +62,10 @@ export function DateRangePicker({
   dateTo,
   onRangeChange,
   minDate,
-  maxDate = new Date(),
+  maxDate: suppliedMaxDate,
 }: Readonly<DateRangePickerProps>) {
+  const today = useToday()
+  const maxDate = suppliedMaxDate ?? today
   const hasRange = dateFrom != null || dateTo != null
 
   const selected: DateRange | undefined =
@@ -142,7 +145,7 @@ export function DateRangePicker({
             ]}
             startMonth={minDate}
             endMonth={maxDate}
-            defaultMonth={dateFrom ?? subDays(new Date(), 30)}
+            defaultMonth={dateFrom ?? subDays(today, 30)}
           />
         </PopoverContent>
       </Popover>

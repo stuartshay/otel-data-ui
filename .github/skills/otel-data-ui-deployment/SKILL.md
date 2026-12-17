@@ -33,7 +33,7 @@ GitHub (stuartshay/otel-data-ui)
 
 **Key Components**:
 
-- **Frontend**: React 19 / TypeScript 5.9 / Vite 7 / Apollo Client 4
+- **Frontend**: React 19 / TypeScript 7 / Vite 8 / Apollo Client 4
 - **Serving**: nginx (SPA routing, plain text /health endpoint)
 - **Runtime Config**: `entrypoint.sh` generates `config.js` with `window.__ENV__`
   from container environment variables at startup
@@ -197,7 +197,7 @@ git rebase origin/master
 # 2. Install dependencies
 npm ci
 
-# 3. ESLint
+# 3. Oxlint
 npm run lint
 
 # 4. TypeScript check
@@ -217,7 +217,7 @@ npm run dev
 **Checklist**:
 
 - [ ] Rebased onto master (`git fetch origin master && git rebase origin/master`)
-- [ ] ESLint clean (`npm run lint`)
+- [ ] Oxlint clean (`npm run lint`)
 - [ ] TypeScript compiles (`npm run type-check`)
 - [ ] Build succeeds (`npm run build`)
 - [ ] VERSION file contains valid `major.minor` format
@@ -481,7 +481,7 @@ like other services. Do not pipe through `python3 -m json.tool` or `jq`.
 
 | Check               | Command              | Expected                    |
 | ------------------- | -------------------- | --------------------------- |
-| ESLint              | `npm run lint`       | No errors                   |
+| Oxlint              | `npm run lint`       | No errors                   |
 | TypeScript          | `npm run type-check` | No errors                   |
 | Build               | `npm run build`      | Compiles to dist/           |
 | VERSION file format | `cat VERSION`        | `major.minor` (e.g., `1.0`) |

@@ -10,7 +10,6 @@ npm-debug.log*
 .vscode
 .husky
 .vite
-.eslintcache
 coverage
 playwright-report
 test-results

@@ -19,7 +19,7 @@ Tailwind CSS with shadcn/ui components.
 
 | Property     | Value                                 |
 | ------------ | ------------------------------------- |
-| Language     | TypeScript 5.9 / React 19 / Vite 7    |
+| Language     | TypeScript 7 / React 19 / Vite 8      |
 | GraphQL      | Apollo Client 4.x → otel-data-gateway |
 | Styling      | Tailwind CSS 4.x / shadcn/ui          |
 | Maps         | Leaflet 1.9 / react-leaflet 5.x       |
@@ -357,9 +357,9 @@ When starting the full local stack, start services in this order:
 ```bash
 npm run dev           # Development server (port 5173)
 npm run build         # Production build
-npm run lint          # ESLint
-npm run lint:fix      # ESLint with auto-fix
-npm run lint:all      # All linters (ESLint + markdownlint + cspell)
+npm run lint          # Oxlint
+npm run lint:fix      # Oxlint with auto-fix
+npm run lint:all      # All linters (Oxlint + markdownlint + cspell)
 npm run format        # Prettier format
 npm run format:check  # Prettier check
 npm run type-check    # TypeScript check
@@ -369,7 +369,7 @@ npm run type-check    # TypeScript check
 
 | Workflow           | File                     | Triggers                                    | Checks                                                                                 |
 | ------------------ | ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Lint and Validate  | `lint.yml`               | push/PR to `master` and `develop`           | ESLint, markdownlint, cspell, TypeScript, build, hadolint, npm audit, tests + coverage |
+| Lint and Validate  | `lint.yml`               | push/PR to `master` and `develop`           | Oxlint, markdownlint, cspell, TypeScript, build, hadolint, npm audit, tests + coverage |
 | Docker             | `docker.yml`             | push to `master`, PR to `master`/`develop`  | Build Docker image, push to Docker Hub on master                                       |
 | Update Types       | `update-types.yml`       | `repository_dispatch` / `workflow_dispatch` | Auto-PR when `@stuartshay/otel-graphql-types` is published                             |
 | Auto Approve       | `auto-approve.yml`       | `pull_request_target`                       | Auto-approves PRs from stuartshay, renovate[bot], dependabot[bot]                      |
@@ -378,7 +378,7 @@ npm run type-check    # TypeScript check
 **Replicate CI locally before pushing:**
 
 ```bash
-npm run lint:all         # ESLint + markdownlint + cspell
+npm run lint:all         # Oxlint + markdownlint + cspell
 npm run type-check       # TypeScript validation
 npm run build            # Production build
 npm run test:coverage    # Vitest with coverage
