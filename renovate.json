@@ -14,11 +14,6 @@
       "enabled": false
     },
     {
-      "description": "Hold GraphQL at v16 until dependent tooling supports v17",
-      "matchPackageNames": ["graphql"],
-      "allowedVersions": "<17"
-    },
-    {
       "description": "Auto-merge patch updates for npm dependencies",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch"],
@@ -169,6 +164,7 @@
     {
       "description": "Group GraphQL Codegen",
       "matchPackageNames": [
+        "@graphql-codegen/add",
         "@graphql-codegen/cli",
         "@graphql-codegen/typescript",
         "@graphql-codegen/typescript-operations",

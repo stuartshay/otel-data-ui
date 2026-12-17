@@ -11,7 +11,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
-export interface ActivitySensor {
+interface ActivitySensor {
   id: number
   device_index: number
   is_primary: boolean
