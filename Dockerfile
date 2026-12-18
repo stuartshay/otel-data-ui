@@ -7,7 +7,7 @@
 # static assets and architecture-independent, so only the final nginx stage
 # needs to be cross-built.
 # =============================================================================
-FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:26-alpine AS builder
 
 WORKDIR /app
 

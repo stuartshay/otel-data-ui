@@ -113,7 +113,7 @@ open http://localhost:5173
 
 ### Prerequisites
 
-- Node.js 24+
+- Node.js 26+
 - npm
 
 ### Development Setup
@@ -121,6 +121,7 @@ open http://localhost:5173
 ```bash
 git clone https://github.com/stuartshay/otel-data-ui.git
 cd otel-data-ui
+nvm install         # use Node.js 26 from .nvmrc if using nvm
 ./setup.sh          # or: npm install
 cp .env.example .env.local   # configure environment
 npm run dev
@@ -183,9 +184,11 @@ Oxlint checks TypeScript and React code using `.oxlintrc.json`. The CI job
 retains the name `ESLint and TypeScript Check` for branch protection. Run
 `npm run type-check` to check both TypeScript projects.
 
-Oxlint is pinned to 1.94.0 because versions 1.95.0 through 1.98.0 exit with
-an illegal instruction on the Intel N5100. Test new versions on that CPU
-before updating the pin.
+Use the npm scripts for linting and unused dependency checks. On Linux x64
+CPUs without AVX2 or BMI2, the current [Oxc native builds](https://github.com/oxc-project/oxc/issues/30164)
+can crash. On those machines the scripts and staged checks select Oxlint
+1.94.0 and run Knip with its parser's WebAssembly build. Other machines use
+Oxlint 1.98.0 and the native parser.
 
 ## Testing
 

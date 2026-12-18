@@ -99,6 +99,11 @@
       "separateMajorMinor": false
     },
     {
+      "description": "Keep the fallback on the last release compatible with Intel N5100",
+      "matchDepNames": ["oxlint-compat"],
+      "enabled": false
+    },
+    {
       "description": "Review Oxlint upgrades on the Intel N5100 before merging",
       "matchPackageNames": ["oxlint"],
       "automerge": false,
