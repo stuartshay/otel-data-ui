@@ -38,7 +38,7 @@ GitHub (stuartshay/otel-data-ui)
 - **Runtime Config**: `entrypoint.sh` generates `config.js` with `window.__ENV__`
   from container environment variables at startup
 - **Auth**: AWS Cognito PKCE OAuth2 (redirect URI in ConfigMap)
-- **Docker**: Multi-arch (amd64/arm64) images on Docker Hub, node:24-alpine build
+- **Docker**: Multi-arch (amd64/arm64) images on Docker Hub, node:26-alpine build
   → nginx:alpine serve
 - **Deployment**: Kubernetes (1 replica, RollingUpdate, non-root nginx)
 - **GitOps**: k8s-gitops → Argo CD auto-sync

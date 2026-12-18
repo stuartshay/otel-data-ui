@@ -3,18 +3,21 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "codegen": "graphql-codegen",
     "codegen:watch": "graphql-codegen --watch",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint . --fix",
+    "lint": "node scripts/lint.cjs oxlint .",
+    "lint:fix": "node scripts/lint.cjs oxlint . --fix",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "lint:md:fix": "markdownlint-cli2 --fix \"**/*.md\" \"#node_modules\"",
     "lint:spell": "cspell --no-progress --no-summary --gitignore \"src/**/*.{ts,tsx}\" \"e2e/**/*.ts\" \".github/**/*.{md,yml,yaml}\" \"docs/**/*.md\" \"*.md\" \"*.json\" \"*.ts\" \"*.js\" \"*.sh\" \"Dockerfile\" \"Makefile\" \"index.html\" \"nginx.conf\"",
     "lint:docker": "if command -v hadolint >/dev/null 2>&1; then hadolint Dockerfile; else echo '⚠️  hadolint not installed, skipping Dockerfile lint (install: https://github.com/hadolint/hadolint#install)'; fi",
-    "lint:unused": "knip",
+    "lint:unused": "node scripts/lint.cjs knip",
     "lint:all": "npm run lint && npm run lint:md && npm run lint:docker && npm run lint:spell && npm run format:check",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,css}\" \"**/*.md\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,json,css}\" \"**/*.md\"",
@@ -37,7 +40,7 @@
     "leaflet": "^1.9.4",
     "lucide-react": "^1.21.0",
     "oidc-client-ts": "^3.5.0",
-    "radix-ui": "^1.6.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.2.0",
     "react-calendar-heatmap": "^1.10.0",
     "react-day-picker": "^10.0.0",
@@ -54,7 +57,8 @@
     "@graphql-codegen/typescript": "^7.0.2",
     "@graphql-codegen/typescript-operations": "^7.0.5",
     "@graphql-codegen/typescript-react-apollo": "^6.0.1",
-    "@playwright/test": "^1.61.0",
+    "@oxc-parser/binding-wasm32-wasi": "0.162.0",
+    "@playwright/test": "^1.66.1",
     "@sonar/scan": "^5.0.0",
     "@tailwindcss/vite": "^4.3.0",
     "@testing-library/jest-dom": "^8.0.0",
@@ -71,10 +75,11 @@
     "esbuild": "^0.28.0",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
-    "knip": "^6.48.0",
+    "knip": "^6.56.2",
     "lint-staged": "^17.0.3",
-    "markdownlint-cli2": "^0.24.2",
-    "oxlint": "1.94.0",
+    "markdownlint-cli2": "^0.25.0",
+    "oxlint": "1.98.0",
+    "oxlint-compat": "npm:oxlint@1.94.0",
     "prettier": "^3.8.1",
     "shadcn": "^4.1.0",
     "tailwindcss": "^4.3.0",
@@ -84,7 +89,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
+      "node scripts/lint.cjs oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
       "prettier --write"
     ],
     "*.{ts,tsx,js,md,yml,yaml,sh,html}": [
@@ -106,7 +111,7 @@
       "node-forge@1.4.3": "^1.4.5"
     },
     "graphql-config@6.0.0": {
-      "minimatch": "^11.0.13"
+      "minimatch": "^11.0.18"
     },
     "micromark-extension-math@3.1.0": {
       "katex": "^0.19.1"
